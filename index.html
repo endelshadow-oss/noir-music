@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e0b">
+<title>NOIR MUSIC</title>
+<style>
+:root{color-scheme:dark;--bg:#090e0b;--panel:#131c16;--line:#2a3a2e;--green:#b5d9a8;--muted:#98a69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17251a 0,#090e0b 52%);color:#f4f6f1;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:24px 18px 110px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#29432e;display:grid;place-items:center;font-size:25px}.brand b{letter-spacing:.22em}.sub,.muted{color:var(--muted)}.sub{font-size:9px;letter-spacing:.3em}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;background:#29432e;color:#e7f4e1}button.secondary{background:#1a261d;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.pill{font-size:11px;color:#b8dfad}.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.02;margin:8px 0 12px;letter-spacing:-.04em}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:520px;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.search{display:flex;gap:9px;margin:24px 0}.search input{flex:1;min-width:0;background:#111a14;border:1px solid var(--line);border-radius:12px;padding:14px;color:white}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.tabs button{background:transparent;color:var(--muted)}.tabs button.active{background:#29432e;color:#e7f4e1}
+.panel{background:rgba(19,28,22,.94);border:1px solid var(--line);border-radius:18px;padding:17px;margin:15px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:15px}
+.card{background:#17231a;border:1px solid #2b3c2e;border-radius:14px;padding:12px;min-width:0}.cover{aspect-ratio:1;background:linear-gradient(140deg,#627b59,#203426,#0b120d);border-radius:10px;display:grid;place-items:center;font-size:42px;margin-bottom:11px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.track-title{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-artist{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 12px}.card-actions{display:flex;gap:8px}.card-actions button{font-size:12px;padding:9px 11px;flex:1}
+.status{font-size:12px;color:var(--muted);min-height:20px;margin:12px 0}.player{position:fixed;bottom:0;left:0;right:0;background:#111a14ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.player-inner{max-width:900px;width:100%;display:flex;align-items:center;gap:12px}.player-art{width:46px;height:46px;border-radius:9px;background:#29432e;display:grid;place-items:center;flex-shrink:0}.now{min-width:0;flex:1}.now b,.now small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{color:var(--muted);font-size:11px}.player a{font-size:12px;color:var(--green);text-decoration:none}
+.hidden{display:none!important}.fine{font-size:11px;color:var(--muted);line-height:1.5}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px}.modalbox{max-width:500px;width:100%;background:#131c16;border:1px solid var(--line);border-radius:18px;padding:20px}.modalbox input{width:100%;background:#0c130e;border:1px solid var(--line);padding:12px;border-radius:10px;color:white;margin:8px 0 15px}
+@media(max-width:520px){main{padding:18px 14px 110px}.player-inner{gap:9px}.player a{max-width:90px}.search button{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div class="brand"><div class="logo">♫</div><div><b>NOIR MUSIC</b><div class="sub">YOUR SOUND. YOUR WORLD.</div></div></div>
+ <span class="pill" id="connection">● DESCONECTADO</span>
+</header>
+<section class="hero">
+ <div class="sub">SUA EXPERIÊNCIA MUSICAL</div>
+ <h1>Encontre seu<br><span>próximo som.</span></h1>
+ <p>Descubra músicas, artistas e álbuns. Conecte sua conta Spotify para pesquisar o catálogo e abrir as faixas no aplicativo oficial.</p>
+ <div class="actions"><button id="connect">Conectar Spotify</button><button class="secondary" id="logout">Desconectar</button></div>
+</section>
+<nav class="tabs"><button class="active" data-tab="discover">Descobrir</button><button data-tab="saved">Minha lista</button></nav>
+<section id="discover">
+ <form class="search" id="searchForm"><input id="query" placeholder="Buscar música, artista ou álbum..." aria-label="Buscar no Spotify"><button>Buscar</button></form>
+ <div class="actions" style="margin-top:-10px"><button class="secondary genre" data-q="Tame Impala">Tame Impala</button><button class="secondary genre" data-q="Frank Ocean">Frank Ocean</button><button class="secondary genre" data-q="The Weeknd">The Weeknd</button><button class="secondary genre" data-q="Tyler The Creator">Tyler, The Creator</button></div>
+</section>
+<section id="saved" class="hidden"><div class="section-head"><b>Minha lista</b><span class="muted" id="savedCount">0 salvas</span></div><div class="grid" id="savedGrid"></div></section>
+<div class="section-head"><b id="resultTitle">Sugestões para você</b><span class="muted" id="resultCount"></span></div>
+<div id="results" class="grid"></div>
+<div class="status" id="status" role="status">Conecte sua conta Spotify para começar.</div>
+<div class="panel fine"><b>Sobre a reprodução</b><br>Este aplicativo usa a API oficial do Spotify para pesquisar e mostrar informações. A reprodução completa acontece no Spotify. Pré-visualizações só aparecem quando o Spotify disponibiliza uma URL de prévia. A reprodução incorporada no NOIR pode exigir Spotify Premium e configuração adicional.</div>
+</main>
+<div class="player"><div class="player-inner"><div class="player-art">♫</div><div class="now"><b id="nowTitle">NOIR MUSIC</b><small id="nowArtist">Escolha uma faixa nos resultados</small></div><a id="openCurrent" href="https://open.spotify.com" target="_blank" rel="noopener">Abrir Spotify ↗</a></div></div>
+<div id="settingsModal" class="modal hidden"><div class="modalbox"><h2 style="margin-top:0">Configurar NOIR</h2><p class="fine">Cole o Client ID do seu aplicativo Spotify. Ele não é uma senha. Nunca coloque o Client Secret aqui.</p><label class="fine" for="clientId">Spotify Client ID</label><input id="clientId" autocomplete="off" spellcheck="false"><p class="fine">Redirect URI atual: <code id="redirectText"></code><br>Cadastre exatamente esse endereço nas configurações do Spotify Developer.</p><div class="actions"><button id="saveConfig">Salvar</button><button class="secondary" id="closeModal">Cancelar</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const REDIRECT=location.origin+location.pathname;
+const SCOPES='';
+let token=null,expiresAt=0,items=[],saved=JSON.parse(localStorage.getItem('noirSaved')||'[]');
+function status(t){$('status').textContent=t}
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function sha256(s){return b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
+function config(){return localStorage.getItem('noirClientId')||''}
+function updateConnection(){ $('connection').textContent=token&&Date.now()<expiresAt?'● SPOTIFY CONECTADO':'● DESCONECTADO';}
+async function authorize(){
+ const id=config();if(!id){$('settingsModal').classList.remove('hidden');status('Configure seu Client ID primeiro.');return}
+ const verifier=b64(crypto.getRandomValues(new Uint8Array(64)));
+ const challenge=await sha256(verifier);
+ sessionStorage.setItem('noirVerifier',verifier);
+ const u=new URL('https://accounts.spotify.com/authorize');
+ u.search=new URLSearchParams({client_id:id,response_type:'code',redirect_uri:REDIRECT,code_challenge_method:'S256',code_challenge:challenge}).toString();
+ location.href=u.toString();
+}
+async function handleCallback(){
+ const p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error');
+ if(err){status('Autorização cancelada: '+err);history.replaceState({},'',location.pathname);return}
+ if(!code)return;
+ const verifier=sessionStorage.getItem('noirVerifier');
+ if(!verifier){status('Sessão de autorização não encontrada. Tente conectar novamente.');return}
+ try{
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:config(),grant_type:'authorization_code',code,redirect_uri:REDIRECT,code_verifier:verifier})});
+  const d=await r.json();if(!r.ok)throw Error(d.error_description||'Falha ao obter token');
+  token=d.access_token;expiresAt=Date.now()+d.expires_in*1000;sessionStorage.setItem('noirToken',token);sessionStorage.setItem('noirExpiry',String(expiresAt));
+  history.replaceState({},'',location.pathname);updateConnection();status('Spotify conectado! Pesquise um artista ou música.');
+ }catch(e){status('Erro ao conectar: '+e.message)}
+}
+async function getToken(){if(token&&Date.now()<expiresAt-30000)return token;token=sessionStorage.getItem('noirToken');expiresAt=Number(sessionStorage.getItem('noirExpiry')||0);if(token&&Date.now()<expiresAt-30000)return token;token=null;updateConnection();throw Error('Sua conexão expirou. Conecte o Spotify novamente.')}
+async function search(q){
+ if(!q.trim())return status('Digite o nome de uma música ou artista.');
+ status('Pesquisando no Spotify...');$('results').replaceChildren();
+ try{
+  const t=await getToken(),url=new URL('https://api.spotify.com/v1/search');
+  url.search=new URLSearchParams({q,type:'track,artist,album',limit:'20'}).toString();
+  const r=await fetch(url,{headers:{Authorization:'Bearer '+t}}),d=await r.json();
+  if(!r.ok)throw Error(d.error?.message||'Erro na pesquisa');
+  const tracks=(d.tracks?.items||[]).map(x=>({...x,kind:'Música'}));
+  const artists=(d.artists?.items||[]).slice(0,5).map(x=>({...x,kind:'Artista'}));
+  const albums=(d.albums?.items||[]).slice(0,5).map(x=>({...x,kind:'Álbum'}));
+  items=[...tracks,...artists,...albums];render(items);$('resultTitle').textContent='Resultados';$('resultCount').textContent=items.length+' itens';status(items.length?'Selecione uma música para abrir no Spotify.':'Nenhum resultado encontrado.');
+ }catch(e){status(e.message);if(e.message.includes('conecte'))$('settingsModal').classList.remove('hidden')}
+}
+function card(x){
+ const el=document.createElement('article');el.className='card';const cover=document.createElement('div');cover.className='cover';
+ const img=x.album?.images?.[0]?.url||x.images?.[0]?.url||x.images?.[0]?.url;
+ if(img){const im=document.createElement('img');im.src=img;im.alt='Capa de '+x.name;cover.append(im)}else cover.textContent='♫';
+ const title=document.createElement('div');title.className='track-title';title.textContent=x.name;
+ const sub=document.createElement('div');sub.className='track-artist';sub.textContent=x.kind==='Música'?(x.artists||[]).map(a=>a.name).join(', '):x.kind;
+ const actions=document.createElement('div');actions.className='card-actions';
+ const open=document.createElement('button');open.textContent='Abrir no Spotify';open.onclick=()=>{const u=x.external_urls?.spotify;if(u)window.open(u,'_blank','noopener');$('nowTitle').textContent=x.name;$('nowArtist').textContent=sub.textContent;$('openCurrent').href=u||'https://open.spotify.com'};
+ const save=document.createElement('button');save.className='secondary';save.textContent='＋ Lista';save.onclick=()=>saveItem(x);
+ actions.append(open,save);el.append(cover,title,sub,actions);return el;
+}
+function render(arr){$('results').replaceChildren();arr.forEach(x=>$('results').append(card(x)))}
+function saveItem(x){if(!saved.some(s=>s.id===x.id)){saved.push({id:x.id,name:x.name,kind:x.kind,url:x.external_urls?.spotify,image:x.album?.images?.[0]?.url||x.images?.[0]?.url||'',artist:x.artists?.map(a=>a.name).join(', ')||x.kind});localStorage.setItem('noirSaved',JSON.stringify(saved));renderSaved();status('Adicionado à sua lista.')}else status('Esse item já está na sua lista.')}
+function renderSaved(){$('savedGrid').replaceChildren();saved.forEach(x=>{const el=document.createElement('article');el.className='card';const c=document.createElement('div');c.className='cover';if(x.image){const im=document.createElement('img');im.src=x.image;c.append(im)}else c.textContent='♫';const n=document.createElement('div');n.className='track-title';n.textContent=x.name;const a=document.createElement('div');a.className='track-artist';a.textContent=x.artist||x.kind;const b=document.createElement('button');b.textContent='Abrir no Spotify';b.onclick=()=>window.open(x.url,'_blank','noopener');el.append(c,n,a,b);$('savedGrid').append(el)});$('savedCount').textContent=saved.length+' salvas'}
+$('connect').onclick=authorize;
+$('logout').onclick=()=>{token=null;expiresAt=0;sessionStorage.removeItem('noirToken');sessionStorage.removeItem('noirExpiry');updateConnection();status('Desconectado do Spotify.')};
+$('searchForm').onsubmit=e=>{e.preventDefault();search($('query').value)};
+document.querySelectorAll('.genre').forEach(b=>b.onclick=()=>{$('query').value=b.dataset.q;search(b.dataset.q)});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('discover').classList.toggle('hidden',b.dataset.tab!=='discover');$('saved').classList.toggle('hidden',b.dataset.tab!=='saved');$('resultTitle').classList.toggle('hidden',b.dataset.tab==='saved');$('resultCount').classList.toggle('hidden',b.dataset.tab==='saved');$('results').classList.toggle('hidden',b.dataset.tab==='saved');if(b.dataset.tab==='saved')renderSaved()});
+$('closeModal').onclick=()=>$('settingsModal').classList.add('hidden');
+$('saveConfig').onclick=()=>{const v=$('clientId').value.trim();if(!v)return status('Informe o Client ID.');localStorage.setItem('noirClientId',v);$('settingsModal').classList.add('hidden');status('Client ID salvo. Agora conecte o Spotify.');};
+$('redirectText').textContent=REDIRECT;
+$('clientId').value=config();
+handleCallback();updateConnection();
+if(!config())$('settingsModal').classList.remove('hidden');
+</script>
+</body></html>
